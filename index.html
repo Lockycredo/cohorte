@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription </title>
+    <link rel="stylesheet" href="style.css">
+
+  
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+      
+        (function(){
+            emailjs.init("QOXJduGal73GvsZEy"); 
+        })();
+    </script>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="decorative-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="signup-container">
+        <h1 class="signup-title">Inscription</h1>
+
+        <form class="signup-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <input 
+                    type="text" 
+                    class="form-input" 
+                    placeholder="Nom" 
+                    required
+                    name="lastName"
+                >
+            </div>
+            
+            <div class="form-group">
+                <input 
+                    type="text" 
+                    class="form-input" 
+                    placeholder="Prénom" 
+                    required
+                    name="firstName"
+                >
+            </div>
+            
+            <div class="form-group">
+                <input 
+                    type="email" 
+                    class="form-input" 
+                    placeholder="Adresse email" 
+                    required
+                    name="email"
+                >
+            </div>
+                        
+            <button type="submit" class="signup-btn">S'inscrire</button>
+        </form>
+    </div>
+
+    <script>
+        
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 10 + 's';
+                    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    particlesContainer.appendChild(particle);
+
+                    setTimeout(() => {
+                        if (particle.parentNode) particle.parentNode.removeChild(particle);
+                    }, 20000);
+                }, i * 200);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setInterval(createParticles, 15000);
+            document.querySelector('.signup-title').classList.add('typing-effect');
+        });
+
+        document.querySelectorAll('.circle').forEach(circle => {
+            circle.addEventListener('mouseenter', function() {
+                this.style.borderColor = 'rgba(0, 255, 255, 0.8)';
+                this.style.background = 'rgba(0, 255, 255, 0.2)';
+            });
+            circle.addEventListener('mouseleave', function() {
+                this.style.borderColor = 'rgba(0, 255, 255, 0.3)';
+                this.style.background = 'rgba(0, 255, 255, 0.1)';
+            });
+        });
+
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() { this.parentElement.style.transform = 'scale(1.02)'; });
+            input.addEventListener('blur', function() { this.parentElement.style.transform = 'scale(1)'; });
+            input.addEventListener('input', function() {
+                this.style.background = this.value.length > 0 ? 'rgba(0, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.1)';
+            });
+        });
+
+        
+        function handleSubmit(event) {
+            event.preventDefault();
+            const btn = document.querySelector('.signup-btn');
+            btn.innerHTML = 'Inscription en cours...';
+            btn.style.background = 'linear-gradient(135deg, #00ff88 0%, #00cc66 100%)';
+
+            const form = event.target;
+            const formData = new FormData(form);
+
+            
+            const templateParams = {
+                
+                first_name: formData.get('first name'),
+                email: formData.get('email')
+            };
+
+            emailjs.send("credo", "template_heuve38", templateParams)
+            .then(function(response) {
+                alert("Inscription réussie !");
+                btn.innerHTML = "S'inscrire";
+                btn.style.background = ""; 
+                form.reset();
+            }, function(error) {
+                alert("Erreur lors de l'inscription, réessayez.");
+                console.log("Erreur EmailJS:", error);
+                btn.innerHTML = "S'inscrire";
+                btn.style.background = "#111000";
+            });
+        }
+    </script>
+</body>
+</html>
